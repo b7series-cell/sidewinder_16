@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sidewinder Center Helm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow column, photos first, notes after. Palette from the boat: white gelcoat, black mat, cream trim, red hull stripe. */
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --fg: #16181b;
+  --muted: #5d6168;
+  --line: #e1e0dc;
+  --trim: #e9dcc0;
+  --stripe: #c0262d;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121315; --surface: #1b1d20; --fg: #eeeeec; --muted: #a2a6ad;
+    --line: #2c2f33; --trim: #6b5f45; --stripe: #e5484f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121315; --surface: #1b1d20; --fg: #eeeeec; --muted: #a2a6ad;
+  --line: #2c2f33; --trim: #6b5f45; --stripe: #e5484f; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap {
+  max-width: 760px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+  display: flex; flex-direction: column; gap: 44px;
+}
+header { display: flex; flex-direction: column; gap: 10px; }
+.stripe { height: 6px; width: 72px; background: var(--stripe); border-radius: 1px; box-shadow: 0 10px 0 -2px var(--trim); margin-bottom: 14px; }
+.eyebrow { font-family: var(--display); font-weight: 500; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(40px, 9vw, 64px); line-height: .95; margin: 0; text-wrap: balance; letter-spacing: -.005em; }
+.lede { margin: 6px 0 0; color: var(--muted); max-width: 60ch; font-size: 17px; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.1; margin: 0; text-wrap: balance; }
+section { display: flex; flex-direction: column; gap: 16px; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+img { max-width: 100%; }
+figure img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--line); }
+figcaption { font-size: 14px; color: var(--muted); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
+.concept { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 620px) { .concept { grid-template-columns: 1fr; } }
+.concept .text { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.concept p { margin: 0; }
+a.link { color: var(--fg); font-weight: 600; text-decoration-color: var(--stripe); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+a.link:focus-visible { outline: 2px solid var(--stripe); outline-offset: 3px; }
+.tag { align-self: flex-start; font-family: var(--display); font-weight: 500; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); }
+ul.notes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+ul.notes li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 520px) { ul.notes li { grid-template-columns: 1fr; gap: 2px; } }
+ul.notes strong { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .01em; }
+ol.work { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+ol.work li::marker { color: var(--stripe); font-weight: 600; }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="stripe" aria-hidden="true"></div>
+    <p class="eyebrow">1971/72 Sidewinder 16′ · Idea no. 1</p>
+    <h1>Moving the helm to the center of the dash</h1>
+    <p class="lede">The wheel and gauges sit on the starboard side today. The idea is to put the wheel on the centerline, with the driver on a center seat and the two buckets behind.</p>
+  </header>
+
+  <section aria-labelledby="today">
+    <h2 id="today">The boat today</h2>
+    <div class="pair">
+      <figure>
+        <img src="today-rear.jpg" alt="Cockpit from behind the seats: white dash, smoked wraparound windshield with cream trim, wheel on the starboard side" width="1320" height="965">
+        <figcaption>From behind the seats. The wheel is on the right, and the low middle of the dash is the walkthrough to the bow.</figcaption>
+      </figure>
+      <figure>
+        <img src="today-side.jpg" alt="Starboard helm close up: sport wheel, tach, digital gauge, switch panel, fish finder, and side-mount shift lever" width="1320" height="718">
+        <figcaption>The helm up close: sport wheel, tach, digital gauge, switch panel and fish finder, with the shift lever on the gunwale.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="concept">
+    <h2 id="concept">What it could look like</h2>
+    <div class="concept">
+      <figure>
+        <img src="center-helm-concept.jpg" alt="Photo-style concept: wheel centered in the dash, driver on a center pedestal seat, two black and white buckets behind" width="704" height="780">
+        <figcaption>Concept made in Gemini from a photo of the boat.</figcaption>
+      </figure>
+      <div class="text">
+        <span class="tag">AI concept</span>
+        <p>The wheel sits on the centerline of the dash, the driver moves to a pedestal seat in the middle, and the two bucket seats ride behind as passenger seats.</p>
+        <p>It shows the layout well, but it isn't exact. It drops the windshield, stretches the cockpit and adds a hand throttle. The notes below cover what the real build would keep.</p>
+        <p><a class="link" href="https://share.gemini.google/YShVCaNFudTf" target="_blank" rel="noopener">See the full Gemini concept</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="real">
+    <h2 id="real">What the real build keeps</h2>
+    <ul class="notes">
+      <li><strong>Windshield</strong><span>The smoked wraparound windshield stays. The wheel has to clear its frame once it moves to the middle.</span></li>
+      <li><strong>Foot throttle</strong><span>The throttle is a foot pedal, so it moves to the center with the wheel. No hand throttle on the dash.</span></li>
+      <li><strong>Bow walkthrough</strong><span>The middle of the dash is the walkthrough to the bow today. A center helm closes it, so you'd climb over to get forward.</span></li>
+      <li><strong>Cockpit room</strong><span>A center driver seat plus two buckets behind is tight on a 16′ hull. Measure from the dash to the back of the cockpit before buying a pedestal.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="work">
+    <h2 id="work">The work involved</h2>
+    <ol class="work">
+      <li>Build a new center section of dash to mount the wheel and gauges.</li>
+      <li>Run longer steering and throttle cables to the new helm and pedal.</li>
+      <li>Through-bolt a pedestal seat base into the deck.</li>
+      <li>Glass over the old helm holes on the starboard side.</li>
+    </ol>
+  </section>
+
+  <footer>Photos of the boat as it sits in November 2026. Concept image made with Gemini.</footer>
+</div>
+</body>
+</html>
